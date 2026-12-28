@@ -1,0 +1,5 @@
+# ST NFC vendor selector properties set by init.st.nfc.rc
+ro.hw.nfc. u:object_r:nfc_prop:s0
+
+# Multi-display boot animation toggle (tears down cont_splash on both foldable displays)
+ro.bootanim.multidisplay u:object_r:bootanim_config_prop:s0 exact bool

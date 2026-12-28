@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- IMS / VoLTE / VT / VoWiFi / IWLAN -->
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_device_vt_available">true</bool>
+    <bool name="config_device_wfc_ims_available">true</bool>
+    <bool name="config_carrier_volte_available">true</bool>
+    <bool name="config_enhanced_iwlan_handover_check">false</bool>
+    <string name="config_qualified_networks_service_package" translatable="false">vendor.qti.iwlan</string>
+    <string name="config_wlan_data_service_package" translatable="false">vendor.qti.iwlan</string>
+    <string name="config_wlan_network_service_package" translatable="false">vendor.qti.iwlan</string>
+
+    <!-- Side-mounted power-button fingerprint sensor -->
+    <bool name="config_is_powerbutton_fps">true</bool>
+
+    <!-- Doze / Always-On Display & Power / Proximity -->
+    <string name="config_dozeComponent" translatable="false">com.android.systemui/com.android.systemui.doze.DozeService</string>
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
+    <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
+    <bool name="config_suspendWhenScreenOffDueToProximity">true</bool>
+    <integer name="config_screenBrightnessDoze">17</integer>
+    <integer name="config_autoPowerModeAnyMotionSensor">30</integer>
+    <integer name="config_extraFreeKbytesAbsolute">100000</integer>
+
+    <!-- Display peak refresh rate (outer panel supports up to 165 Hz, inner caps naturally at 120 Hz) -->
+    <integer name="config_defaultPeakRefreshRate">165</integer>
+
+    <!-- Display color modes: Natural (0, factory 3D-LUT sRGB/P3), Boosted (1), Saturated (2, native-vivid-v04).
+         Overrides stock vendor overlay [0, 1, 300] which mapped to Moto's uncalibrated placeholder mode 300. -->
+    <integer-array name="config_availableColorModes">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </integer-array>
+    <integer-array name="config_mappedColorModes">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </integer-array>
+
+    <!-- Mobile networking, MTU & 5G/LTE TCP buffers (matches stock MotoFrameworkResOverlayCommon) -->
+    <integer name="config_mobile_mtu">1410</integer>
+    <string-array name="config_network_type_tcp_buffers" translatable="false">
+        <item>NR_SA_MMWAVE:2097152,6291456,16777216,512000,2097152,8388608</item>
+        <item>NR_SA:2097152,6291456,16777216,512000,2097152,8388608</item>
+        <item>NR_NSA_MMWAVE:2097152,6291456,16777216,512000,2097152,8388608</item>
+        <item>NR_NSA:2097152,6291456,16777216,512000,2097152,8388608</item>
+        <item>LTE:2097152,4194304,8388608,262144,524288,4194304</item>
+        <item>LTE_CA:2097152,4194304,16777216,524288,1048576,8388608</item>
+        <item>UMTS:131072,262144,1452032,4096,16384,1220608</item>
+        <item>HSPA:131072,262144,1452032,4096,16384,1220608</item>
+        <item>HSUPA:131072,262144,1452032,4096,16384,1220608</item>
+        <item>HSDPA:131072,262144,1452032,4096,16384,1220608</item>
+        <item>HSPA+:131072,262144,1452032,4096,16384,1220608</item>
+        <item>EDGE:16384,32768,131072,4096,16384,65536</item>
+        <item>GPRS:4096,8192,24576,4096,8192,24576</item>
+        <item>EvDo_0:131072,262144,1048576,4096,16384,524288</item>
+        <item>EvDo_A:131072,262144,1048576,4096,16384,524288</item>
+        <item>EvDo_B:131072,262144,1048576,4096,16384,524288</item>
+        <item>eHRPD:131072,262144,1048576,4096,16384,524288</item>
+        <item>CDMA:4094,87380,262144,4096,16384,262144</item>
+        <item>1xRTT:16384,32768,131072,4096,16384,102400</item>
+        <item>iDEN:4094,87380,262144,4096,16384,262144</item>
+        <item>TD_SCDMA:58254,349525,1048576,58254,349525,1048576</item>
+    </string-array>
+
+    <!-- Bluetooth & MMS -->
+    <integer name="config_bluetooth_operating_voltage_mv">3300</integer>
+    <string name="config_mms_user_agent" translatable="false">motorazrfold</string>
+    <string name="config_mms_user_agent_profile_url" translatable="false">http://uaprof.motorola.com/phoneconfig/motov1/Profile/motov1.rdf</string>
+</resources>

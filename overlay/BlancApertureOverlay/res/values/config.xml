@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Expose both outer (id 1) and inner (id 6) front cameras in Aperture -->
+    <bool name="config_enableAuxCameras">true</bool>
+
+    <!-- Rear logical multi-camera (id 0, zoomRatioRange 0.5..10.0, physicalIds [3, 2, 5]):
+         0.5x Ultrawide (mot_s5kjns 1.826mm), 1.0x Main (auto-added, mot_imx09a 6.57mm),
+         2.0x In-Sensor Zoom, 3.0x Periscope Telephoto (mot_imx882 13.30mm). -->
+    <string-array name="config_logicalZoomRatios">
+        <item>0</item> <item>0.5</item> <item>0.5</item>
+        <item>0</item> <item>2.0</item> <item>2.0</item>
+        <item>0</item> <item>3.0</item> <item>3.0</item>
+    </string-array>
+</resources>

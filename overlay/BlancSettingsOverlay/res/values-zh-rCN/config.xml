@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="config_settableAutoRotationDeviceStatesDescriptions">
+        <item>折叠时自动旋转屏幕</item>
+        <item>@null</item>
+        <item>展开时自动旋转屏幕</item>
+        <item>@null</item>
+    </string-array>
+</resources>

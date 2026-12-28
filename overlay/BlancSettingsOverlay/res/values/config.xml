@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="config_settableAutoRotationDeviceStatesDescriptions">
+        <item>Auto-rotate when folded</item>
+        <item>@null</item>
+        <item>Auto-rotate when unfolded</item>
+        <item>@null</item>
+    </string-array>
+
+    <!-- X-axis LRA 3-level haptic intensity control (matches stock MotoSettingsLRAOverlay) -->
+    <integer name="config_vibration_supported_intensity_levels">3</integer>
+</resources>

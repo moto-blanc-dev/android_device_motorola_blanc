@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Unfolded inner display landscape status bar height clears the 116px punch-hole cutout -->
+    <dimen name="status_bar_height_landscape">123px</dimen>
+</resources>

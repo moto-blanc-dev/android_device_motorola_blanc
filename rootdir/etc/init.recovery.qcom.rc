@@ -1,0 +1,75 @@
+#
+# SPDX-FileCopyrightText: 2026 The PixelOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Recovery USB ConfigFS (DWC3 peripheral mode), UFS bootdevice symlink,
+# and Goodix THP dual-screen touchscreen bring-up for blanc (SM8845/canoe).
+# ConfigFS gadget creation and adb/sideload/fastboot triggers are handled by bootable/recovery/etc/init.rc.
+
+on init
+    setprop sys.usb.configfs 1
+    setprop sys.usb.controller a600000.dwc3
+    setprop ro.vendor.touch.tsa_name gdix_tsa_blanc
+    setprop ro.minui.blacklist_input_devices goodix_stylus_input,goodix_stylus_input1,double-tap,s-double-tap
+
+on property:ro.boot.usbcontroller=*
+    setprop sys.usb.controller ${ro.boot.usbcontroller}
+    wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode
+    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral
+    wait /sys/class/udc/${ro.boot.usbcontroller} 1
+
+on fs
+    wait /sys/bus/platform/devices/a600000.ssusb/mode
+    write /sys/bus/platform/devices/a600000.ssusb/mode peripheral
+    wait /sys/class/udc/a600000.dwc3 2
+    wait /dev/block/platform/soc/${ro.boot.bootdevice}
+    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+
+    # Load Goodix THP touchscreen modules in u:r:recovery:s0 (u:r:init:s0 lacks sys_module)
+    exec u:r:recovery:s0 -- /system/bin/sh /system/bin/init.recovery.touch.sh
+
+    # Stage Goodix THP firmware & configs into tmpfs /data/vendor/touchscreen/fw
+    mkdir /data/vendor 0771 root root
+    mkdir /data/vendor/touchscreen 0770 root root
+    mkdir /data/vendor/touchscreen/fw 0770 root root
+    mkdir /data/vendor/touchscreen/logs 0770 root root
+    mkdir /data/vendor/touchrec 0770 root root
+    copy /vendor/etc/thp/goodix_config.cfg /data/vendor/touchscreen/fw/goodix_config.cfg
+    copy /vendor/etc/thp/goodix_firmware.bin /data/vendor/touchscreen/fw/goodix_firmware.bin
+    copy /vendor/etc/thp/thp_cfg_9966.bin /data/vendor/touchscreen/fw/thp_cfg_9966.bin
+    copy /vendor/etc/thp/odm_tsc_cfg.ini /data/vendor/touchscreen/fw/odm_tsc_cfg.ini
+    copy /vendor/etc/thp/goodix_config1.cfg /data/vendor/touchscreen/fw/goodix_config1.cfg
+    copy /vendor/etc/thp/goodix_firmware1.bin /data/vendor/touchscreen/fw/goodix_firmware1.bin
+    copy /vendor/etc/thp/thp_cfg_9916.bin /data/vendor/touchscreen/fw/thp_cfg_9916.bin
+    copy /vendor/etc/thp/odm_tsc_cfg1.ini /data/vendor/touchscreen/fw/odm_tsc_cfg1.ini
+    chmod 0644 /data/vendor/touchscreen/fw/goodix_config.cfg
+    chmod 0644 /data/vendor/touchscreen/fw/goodix_firmware.bin
+    chmod 0644 /data/vendor/touchscreen/fw/thp_cfg_9966.bin
+    chmod 0644 /data/vendor/touchscreen/fw/odm_tsc_cfg.ini
+    chmod 0644 /data/vendor/touchscreen/fw/goodix_config1.cfg
+    chmod 0644 /data/vendor/touchscreen/fw/goodix_firmware1.bin
+    chmod 0644 /data/vendor/touchscreen/fw/thp_cfg_9916.bin
+    chmod 0644 /data/vendor/touchscreen/fw/odm_tsc_cfg1.ini
+
+    wait /dev/thp 3
+    chmod 0666 /dev/thp
+    chmod 0666 /dev/input_agent
+    chmod 0666 /dev/thp1
+    chmod 0666 /dev/input_agent1
+
+    start odm_tsc
+    start odm_tsc1
+
+service odm_tsc /system/bin/odm_tsc -d 0
+    user root
+    group root input
+    setenv LD_LIBRARY_PATH /vendor/lib64:/system/lib64
+    seclabel u:r:recovery:s0
+    disabled
+
+service odm_tsc1 /system/bin/odm_tsc -d 1
+    user root
+    group root input
+    setenv LD_LIBRARY_PATH /vendor/lib64:/system/lib64
+    seclabel u:r:recovery:s0
+    disabled

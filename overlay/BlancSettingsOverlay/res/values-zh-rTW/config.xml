@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="config_settableAutoRotationDeviceStatesDescriptions">
+        <item>摺疊時自動旋轉</item>
+        <item>@null</item>
+        <item>展開時自動旋轉</item>
+        <item>@null</item>
+    </string-array>
+</resources>

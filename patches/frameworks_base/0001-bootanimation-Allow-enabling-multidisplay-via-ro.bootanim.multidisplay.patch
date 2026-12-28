@@ -1,0 +1,14 @@
+diff --git a/cmds/bootanimation/BootAnimation.cpp b/cmds/bootanimation/BootAnimation.cpp
+index aa059d874..0eae6786f 100644
+--- a/cmds/bootanimation/BootAnimation.cpp
++++ b/cmds/bootanimation/BootAnimation.cpp
+@@ -579,7 +579,8 @@ status_t BootAnimation::initDisplaysAndSurfaces() {
+     }
+ 
+     // If Multi-Display isn't explicitly enabled, ignore all displays after the first one
+-    if (!com::android::graphics::bootanimation::flags::multidisplay()) {
++    if (!com::android::graphics::bootanimation::flags::multidisplay() &&
++        !android::base::GetBoolProperty("ro.bootanim.multidisplay", false)) {
+         displayIds.erase(displayIds.begin() + 1, displayIds.end());
+     }
+ 

@@ -1,0 +1,7 @@
+# Stop legacy Android 16 vendor QAPE service whose minijail seccomp policy
+# blocks lseek on Android 17 bionic, preventing its 5-second SIGSYS crash loop.
+on property:init.svc.vendor.qsap.qapeservice=running
+    stop vendor.qsap.qapeservice
+
+on property:init.svc.vendor.qsap.qapeservice=restarting
+    stop vendor.qsap.qapeservice
