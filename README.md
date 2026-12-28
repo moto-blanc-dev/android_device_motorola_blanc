@@ -13,12 +13,12 @@ Pure-source device configuration for **Motorola Razr Fold** (`blanc` / `blanc_cn
 - **Recovery Touch Support**: Goodix THP dual-screen touch (`odm_tsc` + 6 `vendor_dlkm` touch modules loaded via `init.recovery.touch.sh` under `u:r:recovery:s0`), `ROTATION_LEFT`, USB VID/PID (`22B8:2E81`/`2E80`), merged 202504 SELinux policy.
 - **Full AVB (`flags=0`, `dm-verity` Enforcing) + `avb_custom_key` Support**: Dedicated RSA-4096 signing key override (`BLANC_AVB_KEY_PATH` / `vendor/blanc-signing/avb_blanc_rsa4096.pem`) and `scripts/build_full_avb_vbmeta.py` to merge untouched stock descriptors with rebuilt `boot`, `recovery`, `system_dlkm`, and chained `vbmeta_system:2`.
 - **Virtual A/B Partial OTA + PixelOS Updater**: Built-in `Updater` + `BlancUpdaterOverlay` fetching from [`moto-blanc-dev/ota`](https://github.com/moto-blanc-dev/ota) and streaming from Cloudflare R2 (`blanc-ota.hcgstudio.com`).
-- **Headless eSIM (`OpenEUICC`)**: Exposed under **Settings → Network & internet → SIMs** with no launcher icon; source patch maintained cleanly under `patches/packages_apps_OpenEUICC/`.
+- **Stock Google SIM Manager (`EuiccGoogle`) + `EuiccPolicy`**: Replaces OpenEUICC with Google's official OEM GMS `com.google.android.euicc` plus `BlancEuiccPolicyOverlay` for clean OOBE and native eSIM management.
 - **Multi-Camera, IMS/VoLTE/VoWiFi, Fingerprint, NFC/UWB, Audio, Wi-Fi 7 & BT LE Audio**: Verified on hardware with SELinux `Enforcing`.
 
 ## Patches & Pre-Flash Gate Scripts
 
-- `patches/apply-patches.sh` — Applies required `frameworks/base` and `packages/apps/OpenEUICC` patches idempotently.
+- `patches/apply-patches.sh` — Applies required `frameworks/base` patch idempotently.
 - `scripts/check_selinux.sh` — Host `secilc` gate validating both system and recovery SELinux policies against stock `202504` vendor/odm CILs.
 - `scripts/build_full_avb_vbmeta.py` — Generates `flags=0` Full-AVB `vbmeta.img` matching stock Motorola embedded layout.
 

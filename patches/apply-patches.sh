@@ -29,6 +29,5 @@ apply_dir() {
 }
 
 apply_dir "frameworks/base" "frameworks_base"
-apply_dir "packages/apps/OpenEUICC" "packages_apps_OpenEUICC"
 
 echo "Done applying Moto Razr Fold (blanc) patches."

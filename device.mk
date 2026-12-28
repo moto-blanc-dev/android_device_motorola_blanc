@@ -222,9 +222,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.st_nfc_alwayson_ese=1 \
     net.pixelos.build_type=unofficial
 
-# Privileged system eSIM / eUICC LPA (lpac-based; supports internal eUICC & removable eSIM via OMAPI)
+# Stock Google SIM Manager (EuiccGoogle via blanc-vendor.mk) + EuiccPolicy partner overlay
 PRODUCT_PACKAGES += \
-    OpenEUICC
+    EuiccPolicy \
+    BlancEuiccPolicyOverlay
 
 # Runtime Resource Overlays (complements stock /vendor/overlay/ foldable RROs)
 PRODUCT_PACKAGES += \
